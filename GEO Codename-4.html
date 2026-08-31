@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 10 Geography - Agriculture in Sri Lanka</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); min-height: 100vh; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); color: white; padding: 30px; text-align: center; }
+    .header h1 { font-size: 2.2em; margin-bottom: 8px; }
+    .header p { opacity: 0.9; font-size: 1.1em; }
+    .nav-tabs { display: flex; flex-wrap: wrap; background: #f1f8e9; border-bottom: 3px solid #4caf50; padding: 10px 10px 0; gap: 5px; }
+    .nav-tab { padding: 12px 20px; background: #c8e6c9; border: none; border-radius: 10px 10px 0 0; cursor: pointer; font-weight: 600; color: #33691e; transition: all 0.3s; font-size: 0.9em; }
+    .nav-tab:hover { background: #a5d6a7; transform: translateY(-2px); }
+    .nav-tab.active { background: #4caf50; color: white; }
+    .content-area { padding: 25px; min-height: 500px; }
+    .section { display: none; animation: fadeIn 0.4s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .crop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px; }
+    .crop-card { background: linear-gradient(145deg, #ffffff, #f5f5f5); border-radius: 15px; padding: 20px; border-left: 5px solid #4caf50; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+    .crop-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .crop-card h3 { color: #2e7d32; margin-bottom: 10px; font-size: 1.3em; display: flex; align-items: center; gap: 10px; }
+    .crop-card .icon { font-size: 1.5em; }
+    .district-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .district-tag { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 20px; font-size: 0.8em; font-weight: 600; border: 1px solid #c8e6c9; }
+    .research-box { background: #fff3e0; border-radius: 12px; padding: 15px; margin-top: 15px; border-left: 4px solid #ff9800; }
+    .research-box h4 { color: #e65100; margin-bottom: 8px; }
+    .research-item { display: inline-block; background: #ffe0b2; padding: 5px 12px; border-radius: 15px; margin: 3px; font-size: 0.85em; color: #bf360c; font-weight: 600; }
+    .stats-bar { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; }
+    .stat-pill { background: linear-gradient(135deg, #66bb6a, #43a047); color: white; padding: 10px 18px; border-radius: 25px; font-weight: 700; font-size: 0.9em; }
+    .zone-table { width: 100%; border-collapse: collapse; margin-top: 15px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .zone-table th { background: #2e7d32; color: white; padding: 12px; text-align: left; }
+    .zone-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+    .zone-table tr:hover td { background: #e8f5e9; }
+    .info-banner { background: linear-gradient(90deg, #e3f2fd, #bbdefb); padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #2196f3; }
+    .detail-panel { background: #f1f8e9; border-radius: 15px; padding: 20px; margin-top: 20px; display: none; }
+    .detail-panel.show { display: block; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 1000px; } }
+    .factor-list { list-style: none; padding: 0; }
+    .factor-list li { padding: 8px 0; padding-left: 30px; position: relative; }
+    .factor-list li::before { content: "✓"; position: absolute; left: 0; color: #4caf50; font-weight: bold; font-size: 1.2em; }
+    .sub-nav { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+    .sub-btn { padding: 8px 16px; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 20px; cursor: pointer; font-weight: 600; color: #2e7d32; transition: all 0.2s; }
+    .sub-btn:hover, .sub-btn.active { background: #4caf50; color: white; }
+    .export-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .export-tag { background: #fce4ec; color: #c2185b; padding: 5px 12px; border-radius: 15px; font-size: 0.85em; font-weight: 600; border: 1px solid #f8bbd0; }
+    .issue-card { background: #ffebee; border-left: 4px solid #f44336; padding: 15px; border-radius: 10px; margin: 10px 0; }
+    .trend-card { background: #e8eaf6; border-left: 4px solid #3f51b5; padding: 15px; border-radius: 10px; margin: 10px 0; }
+    .highlight-box { background: linear-gradient(135deg, #fff8e1, #ffecb3); padding: 20px; border-radius: 15px; margin: 15px 0; border: 2px dashed #ffc107; }
+    .btn-toggle { background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 600; margin-top: 10px; transition: all 0.3s; }
+    .btn-toggle:hover { background: #388e3c; transform: scale(1.05); }
+    .hidden-content { display: none; margin-top: 15px; padding: 15px; background: white; border-radius: 10px; }
+    .crop-image-area { width: 100%; height: 150px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; color: #2e7d32; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🌾 Agriculture in Sri Lanka</h1>
+    <p>Grade 10 Geography - Interactive Learning Guide</p>
+  </div>
+  
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('paddy')">🌾 Paddy</button>
+    <button class="nav-tab" onclick="showSection('tea')">🍃 Tea</button>
+    <button class="nav-tab" onclick="showSection('coconut')">🥥 Coconut</button>
+    <button class="nav-tab" onclick="showSection('rubber')">🌳 Rubber</button>
+    <button class="nav-tab" onclick="showSection('minor')">🌶️ Minor Exports</button>
+    <button class="nav-tab" onclick="showSection('vegfruit')">🍅 Veg & Fruits</button>
+    <button class="nav-tab" onclick="showSection('dairy')">🐄 Dairy</button>
+    <button class="nav-tab" onclick="showSection('fisheries')">🐟 Fisheries</button>
+    <button class="nav-tab" onclick="showSection('issues')">⚠️ Issues</button>
+    <button class="nav-tab" onclick="showSection('trends')">📈 Trends</button>
+    <button class="nav-tab" onclick="showSection('economy')">💰 Economy</button>
+  </div>
+
+  <div class="content-area">
+    <!-- PADDY -->
+    <div id="paddy" class="section active">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🌾 Paddy Cultivation</h2>
+      <div class="info-banner">
+        <strong>Staple food of Sri Lankans</strong> — Important commercial crop, provides raw materials, creates employment, and produces organic fertilizers.
+      </div>
+      
+      <div class="stats-bar">
+        <div class="stat-pill">📍 5 Research Institutes</div>
+        <div class="stat-pill">🗺️ 4 Cultivation Zones</div>
+        <div class="stat-pill">🌡️ 21°C - 35°C Ideal</div>
+        <div class="stat-pill">🌧️ >1900mm Rainfall</div>
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Research Institutes</h4>
+        <span class="research-item">📍 Bombuwela</span>
+        <span class="research-item">📍 Mahailluppallama</span>
+        <span class="research-item">📍 Batalegoda</span>
+        <span class="research-item">📍 Hingurakgoda</span>
+        <span class="research-item">📍 Ambalantota</span>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Cultivation Zones & Districts</h3>
+      <div class="crop-grid">
+        <div class="crop-card" onclick="toggleDetail('paddy-dry')">
+          <h3><span class="icon">☀️</span> Dry Zone</h3>
+          <p><strong>Seasons:</strong> Yala & Maha | <strong>Water:</strong> Irrigation</p>
+          <p><strong>Features:</strong> High harvest, heavy machinery use</p>
+          <div class="district-tags">
+            <span class="district-tag">Anuradhapura</span>
+            <span class="district-tag">Batticaloa</span>
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Polonnaruwa</span>
+            <span class="district-tag">Vavuniya</span>
+            <span class="district-tag">Ampara</span>
+            <span class="district-tag">Jaffna</span>
+          </div>
+          <button class="btn-toggle">Show More Details</button>
+          <div id="paddy-dry" class="hidden-content">
+            <ul class="factor-list">
+              <li>Big harvest per cultivated unit of land</li>
+              <li>"Goda Vee" or highland farming used</li>
+              <li>Surplus of rice production</li>
+              <li>Some areas have intermediate season</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="crop-card" onclick="toggleDetail('paddy-int')">
+          <h3><span class="icon">🌤️</span> Intermediate Zone</h3>
+          <p><strong>Largest paddy area:</strong> Kurunegala district</p>
+          <p><strong>Water:</strong> Rain water & other sources</p>
+          <div class="district-tags">
+            <span class="district-tag">Kurunegala</span>
+            <span class="district-tag">Badulla (parts)</span>
+            <span class="district-tag">Matale</span>
+            <span class="district-tag">Moneragala</span>
+            <span class="district-tag">Matara</span>
+          </div>
+          <button class="btn-toggle">Show More Details</button>
+          <div id="paddy-int" class="hidden-content">
+            <ul class="factor-list">
+              <li>Kurunegala has the largest amount of land under paddy</li>
+              <li>High yields per unit of land</li>
+              <li>Machinery heavily used</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="crop-card" onclick="toggleDetail('paddy-wet')">
+          <h3><span class="icon">🌧️</span> Wet Zone</h3>
+          <p><strong>Land:</strong> Low lands & river valleys</p>
+          <p><strong>Issues:</strong> Lower harvest, flood damage</p>
+          <div class="district-tags">
+            <span class="district-tag">Galle</span>
+            <span class="district-tag">Kalutara</span>
+            <span class="district-tag">Ratnapura</span>
+            <span class="district-tag">Colombo</span>
+            <span class="district-tag">Gampaha</span>
+            <span class="district-tag">Kegalle</span>
+          </div>
+          <button class="btn-toggle">Show More Details</button>
+          <div id="paddy-wet" class="hidden-content">
+            <ul class="factor-list">
+              <li>Cultivation mainly done with rain water</li>
+              <li>Harvest is lower compared to dry zone</li>
+              <li>Small plots of land</li>
+              <li>Floods often cause destruction</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="crop-card" onclick="toggleDetail('paddy-hilly')">
+          <h3><span class="icon">⛰️</span> Hilly Lands</h3>
+          <p><strong>Method:</strong> Terraced fields</p>
+          <p><strong>Least paddy:</strong> Nuwara Eliya district</p>
+          <div class="district-tags">
+            <span class="district-tag">Kandy</span>
+            <span class="district-tag">Matale</span>
+            <span class="district-tag">Nuwara Eliya</span>
+          </div>
+          <button class="btn-toggle">Show More Details</button>
+          <div id="paddy-hilly" class="hidden-content">
+            <ul class="factor-list">
+              <li>Terraced fields for cultivation</li>
+              <li>Low harvest per unit of land</li>
+              <li>Least amount of paddy land in Nuwara Eliya</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>✅ Favourable Factors for Paddy</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+          <div>🌧️ Annual rainfall > 1900mm</div>
+          <div>🌡️ Temperature: 21°C - 35°C</div>
+          <div>🟫 Alluvial soil</div>
+          <div>👷 Labour availability</div>
+          <div>☀️ Dry weather for harvesting</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEA -->
+    <div id="tea" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🍃 Tea Cultivation</h2>
+      <div class="info-banner">
+        <strong>Introduced by James Taylor in 1839</strong> — First plantation: Lul Kandura Group, Hewaheta, Kandy (1867)
+      </div>
+      
+      <div class="stats-bar">
+        <div class="stat-pill">📅 Since 1867</div>
+        <div class="stat-pill">📊 222,000 ha (2012)</div>
+        <div class="stat-pill">⚖️ 326.3M kg (2012)</div>
+        <div class="stat-pill">💵 Rs. 74,065M Income</div>
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Tea Research Institute — Thalawakele</h4>
+        <span class="research-item">Ceylon Tea Board</span>
+        <span class="research-item">Small Tea Estate Development Authority</span>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Distribution by Elevation</h3>
+      <div class="crop-grid">
+        <div class="crop-card" onclick="toggleDetail('tea-up')">
+          <h3><span class="icon">🏔️</span> Up Country Tea</h3>
+          <p><strong>Highlands over 1220m</strong></p>
+          <p><strong>District:</strong> Nuwara Eliya</p>
+          <div class="district-tags">
+            <span class="district-tag">Nuwara Eliya</span>
+          </div>
+          <button class="btn-toggle">Show Details</button>
+          <div id="tea-up" class="hidden-content">
+            <p>High elevation produces high-quality tea with distinct flavor.</p>
+          </div>
+        </div>
+
+        <div class="crop-card" onclick="toggleDetail('tea-mid')">
+          <h3><span class="icon">⛰️</span> Mid Country Tea</h3>
+          <p><strong>610m - 1220m elevation</strong></p>
+          <div class="district-tags">
+            <span class="district-tag">Kandy</span>
+            <span class="district-tag">Matale</span>
+            <span class="district-tag">Badulla</span>
+          </div>
+          <button class="btn-toggle">Show Details</button>
+          <div id="tea-mid" class="hidden-content">
+            <p>Medium elevation tea with balanced characteristics.</p>
+          </div>
+        </div>
+
+        <div class="crop-card" onclick="toggleDetail('tea-low')">
+          <h3><span class="icon">🌄</span> Low Country Tea</h3>
+          <p><strong>Below 610m elevation</strong></p>
+          <div class="district-tags">
+            <span class="district-tag">Kalutara</span>
+            <span class="district-tag">Matara</span>
+            <span class="district-tag">Galle</span>
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Ratnapura</span>
+            <span class="district-tag">Kegalle</span>
+          </div>
+          <button class="btn-toggle">Show Details</button>
+          <div id="tea-low" class="hidden-content">
+            <p>Low elevation tea with strong, bold flavor profiles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>🌍 Export Markets</h4>
+        <div class="export-list">
+          <span class="export-tag">🇮🇷 Iran</span>
+          <span class="export-tag">🇮🇶 Iraq</span>
+          <span class="export-tag">🇦🇪 UAE</span>
+          <span class="export-tag">🇸🇾 Syria</span>
+          <span class="export-tag">🇯🇴 Jordan</span>
+          <span class="export-tag">🇷🇺 Russia</span>
+          <span class="export-tag">🇬🇧 UK</span>
+          <span class="export-tag">🇯🇵 Japan</span>
+          <span class="export-tag">🇦🇺 Australia</span>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h4>✅ Favourable Factors for Tea</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+          <div>🌧️ Rainfall: 1900mm - 5400mm</div>
+          <div>🌡️ Temperature: 15°C - 27°C</div>
+          <div>🟫 Loam and laterite soil</div>
+          <div>🏔️ Gentle slopes with drainage</div>
+          <div>👷 Skilled labour</div>
+          <div>🚛 Transport facilities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COCONUT -->
+    <div id="coconut" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🥥 Coconut Cultivation</h2>
+      <div class="info-banner">
+        <strong>"Kap Ruka" (Tree of Bounty)</strong> — Every part is used: food, beverages, furniture, ornaments, animal food.
+      </div>
+      
+      <div class="stats-bar">
+        <div class="stat-pill">📊 395,000 ha (2012)</div>
+        <div class="stat-pill">🏆 4th Largest Producer</div>
+        <div class="stat-pill">💵 Rs. 65,551M Income</div>
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Research Institutes</h4>
+        <span class="research-item">📍 Lunuwila</span>
+        <span class="research-item">📍 Embilipitiya</span>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Distribution Zones</h3>
+      <div class="crop-grid">
+        <div class="crop-card">
+          <h3><span class="icon">🔺</span> Coconut Triangle</h3>
+          <p>Main production zone connecting three major areas</p>
+          <div class="district-tags">
+            <span class="district-tag">Colombo</span>
+            <span class="district-tag">Chilaw</span>
+            <span class="district-tag">Kurunegala</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🔹</span> Minor Coconut Triangle</h3>
+          <p>Secondary production area in the south</p>
+          <div class="district-tags">
+            <span class="district-tag">Ranna</span>
+            <span class="district-tag">Middeniya</span>
+            <span class="district-tag">Tangalle</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🌊</span> Coastal Belt</h3>
+          <p>From Colombo to Tangalle along the coast</p>
+          <div class="district-tags">
+            <span class="district-tag">Colombo</span>
+            <span class="district-tag">Kalutara</span>
+            <span class="district-tag">Galle</span>
+            <span class="district-tag">Matara</span>
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Tangalle</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🏝️</span> Other Areas</h3>
+          <p>Additional cultivation regions</p>
+          <div class="district-tags">
+            <span class="district-tag">Batticaloa</span>
+            <span class="district-tag">Jaffna</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>✅ Favourable Factors for Coconut</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+          <div>🌧️ Rainfall: 2000mm - 2500mm</div>
+          <div>🌡️ Temperature: 20°C - 27°C</div>
+          <div>🟫 Saline sandy soil</div>
+          <div>🏔️ Undulating land</div>
+          <div>👷 Labour availability</div>
+          <div>🌍 Local & foreign markets</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUBBER -->
+    <div id="rubber" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🌳 Rubber Cultivation</h2>
+      <div class="info-banner">
+        <strong>First plant at Henerathgoda Gardens, Gampaha (1890)</strong> — Introduced by Sir Henry Wickham. Expanded during World Wars I & II.
+      </div>
+      
+      <div class="stats-bar">
+        <div class="stat-pill">📊 131,000 ha (2012)</div>
+        <div class="stat-pill">⚖️ 152.0M kg</div>
+        <div class="stat-pill">💵 Rs. 50,255M Income</div>
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Rubber Research Institute — Agalawatta</h4>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Distribution by Scale</h3>
+      <div class="crop-grid">
+        <div class="crop-card">
+          <h3><span class="icon">🏭</span> Main Districts</h3>
+          <p>Large scale rubber cultivation</p>
+          <div class="district-tags">
+            <span class="district-tag">Kegalle</span>
+            <span class="district-tag">Ratnapura</span>
+            <span class="district-tag">Kalutara</span>
+            <span class="district-tag">Colombo</span>
+            <span class="district-tag">Gampaha</span>
+            <span class="district-tag">Galle</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🏡</span> Small Scale</h3>
+          <p>Smaller production areas</p>
+          <div class="district-tags">
+            <span class="district-tag">Matale</span>
+            <span class="district-tag">Kandy</span>
+            <span class="district-tag">Matara</span>
+            <span class="district-tag">Badulla</span>
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Monaragala</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🆕</span> Expanding Areas</h3>
+          <p>New rubber cultivation zones</p>
+          <div class="district-tags">
+            <span class="district-tag">Mullaitivu</span>
+            <span class="district-tag">Vavuniya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>🌍 Export Markets</h4>
+        <div class="export-list">
+          <span class="export-tag">🇦🇹 Austria</span>
+          <span class="export-tag">🇧🇪 Belgium</span>
+          <span class="export-tag">🇫🇷 France</span>
+          <span class="export-tag">🇩🇪 Germany</span>
+          <span class="export-tag">🇬🇷 Greece</span>
+          <span class="export-tag">🇮🇹 Italy</span>
+          <span class="export-tag">🇮🇳 India</span>
+          <span class="export-tag">🇨🇳 China</span>
+          <span class="export-tag">🇯🇵 Japan</span>
+          <span class="export-tag">🇭🇰 Hong Kong</span>
+          <span class="export-tag">🇵🇰 Pakistan</span>
+          <span class="export-tag">🇺🇸 USA</span>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h4>✅ Favourable Factors for Rubber</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+          <div>🌧️ Annual rainfall > 2000mm</div>
+          <div>🌡️ Temperature: ~27°C</div>
+          <div>🟫 Laterite soil</div>
+          <div>🏔️ Gentle slopes (<300m)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINOR EXPORTS -->
+    <div id="minor" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🌶️ Minor Export Crops</h2>
+      <div class="info-banner">
+        <strong>Alternative income source</strong> — Can be grown in unused lands, intercropping possible, employment creation.
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Minor Export Crop Research Institute — Matale</h4>
+        <span class="research-item">Agro Export Board (2010)</span>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Crops & Districts</h3>
+      <table class="zone-table">
+        <thead>
+          <tr><th>Crop</th><th>Icon</th><th>Districts</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cinnamon</strong></td>
+            <td>🪵</td>
+            <td>Negombo-Matara coastal belt, Ratnapura, Hambantota</td>
+          </tr>
+          <tr>
+            <td><strong>Coffee</strong></td>
+            <td>☕</td>
+            <td>Kalutara, Ratnapura, Kegalle, Gampaha, Matale, Kandy</td>
+          </tr>
+          <tr>
+            <td><strong>Pepper</strong></td>
+            <td>🌶️</td>
+            <td>Kandy, Matale, Kegalle</td>
+          </tr>
+          <tr>
+            <td><strong>Cardamoms</strong></td>
+            <td>💚</td>
+            <td>Kandy, Kegalle, Ratnapura, Matale, Matara</td>
+          </tr>
+          <tr>
+            <td><strong>Cloves</strong></td>
+            <td>🌸</td>
+            <td>Matale, Kandy, Kegalle</td>
+          </tr>
+          <tr>
+            <td><strong>Nutmeg</strong></td>
+            <td>🥜</td>
+            <td>Matale, Kandy, Ratnapura</td>
+          </tr>
+          <tr>
+            <td><strong>Cashew</strong></td>
+            <td>🫘</td>
+            <td>Mannar, Hambantota, Puttalam</td>
+          </tr>
+          <tr>
+            <td><strong>Citronella</strong></td>
+            <td>🌿</td>
+            <td>Matara, Hambantota</td>
+          </tr>
+          <tr>
+            <td><strong>Flowers</strong></td>
+            <td>🌺</td>
+            <td>Nuwara Eliya, Badulla, Bandarawela</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- VEG & FRUITS -->
+    <div id="vegfruit" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🍅 Vegetables & Fruits</h2>
+      
+      <div class="crop-grid">
+        <div class="crop-card">
+          <h3><span class="icon">🥬</span> Commercial Vegetables</h3>
+          <p><strong>Main areas:</strong></p>
+          <div class="district-tags">
+            <span class="district-tag">Welimada</span>
+            <span class="district-tag">Bandarawela</span>
+            <span class="district-tag">Badulla</span>
+            <span class="district-tag">Nuwara Eliya</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🌾</span> Large Scale Vegetables</h3>
+          <div class="district-tags">
+            <span class="district-tag">Badulla</span>
+            <span class="district-tag">Matale</span>
+            <span class="district-tag">Kandy</span>
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Anuradhapura</span>
+            <span class="district-tag">Moneragala</span>
+            <span class="district-tag">Ampara</span>
+            <span class="district-tag">Jaffna</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🍌</span> Bananas</h3>
+          <div class="district-tags">
+            <span class="district-tag">Hambantota</span>
+            <span class="district-tag">Moneragala</span>
+            <span class="district-tag">Ratnapura</span>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🍓</span> Pears, Grapes, Strawberries</h3>
+          <div class="district-tags">
+            <span class="district-tag">Nuwara Eliya</span>
+            <span class="district-tag">Badulla</span>
+            <span class="district-tag">Jaffna</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>🍍 Other Fruits</h4>
+        <div class="district-tags">
+          <span class="district-tag">Pineapple</span>
+          <span class="district-tag">Mango</span>
+          <span class="district-tag">Passion fruit</span>
+          <span class="district-tag">Orange</span>
+          <span class="district-tag">Papaw</span>
+          <span class="district-tag">Avocado</span>
+        </div>
+        <p style="margin-top: 10px;"><strong>Trends:</strong> Technology used, organic manure from animal farms, export as fresh, canned, sliced, dehydrated.</p>
+      </div>
+    </div>
+
+    <!-- DAIRY -->
+    <div id="dairy" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🐄 Dairy Farming</h2>
+      <div class="info-banner">
+        <strong>Improves nutrition, saves foreign exchange</strong> — Employment in rural areas, utilizes marginal lands, additional income.
+      </div>
+
+      <div class="research-box">
+        <h4>🏛️ Research Institutions</h4>
+        <span class="research-item">📍 Ambewela</span>
+        <span class="research-item">📍 Kananwila</span>
+        <span class="research-item">📍 Walpita</span>
+        <span class="research-item">📍 Meevanapalana (Dairy Cattle Centre)</span>
+      </div>
+
+      <h3 style="margin-top: 25px; color: #1b5e20;">Main Dairy Areas</h3>
+      <div class="district-tags" style="margin-top: 15px;">
+        <span class="district-tag">Nuwara Eliya</span>
+        <span class="district-tag">Badulla</span>
+        <span class="district-tag">Polonnaruwa</span>
+        <span class="district-tag">Hambantota</span>
+        <span class="district-tag">Ampara</span>
+        <span class="district-tag">Anuradhapura</span>
+        <span class="district-tag">Kurunegala</span>
+        <span class="district-tag">Batticaloa</span>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>🐃 Key Facts</h4>
+        <ul class="factor-list">
+          <li>2/3 of buffaloes are in the Dry Zone</li>
+          <li>New breeds & grass varieties introduced</li>
+          <li>Meevanapalana exchanges lactating cows</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FISHERIES -->
+    <div id="fisheries" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">🐟 Fisheries Industry</h2>
+      <div class="info-banner">
+        <strong>Island surrounded by ocean</strong> — Long coastline, wide continental shelf, bays, lagoons, harbours, rivers, canals, tanks, reservoirs.
+      </div>
+
+      <div class="crop-grid">
+        <div class="crop-card">
+          <h3><span class="icon">🌊</span> Marine Water Fisheries</h3>
+          <p><strong>Coastal Sea:</strong> Largest quantity — Salaya, Sprat, Herring</p>
+          <p><strong>Deep Sea:</strong> Sword fish, Seer, Shark, Tuna</p>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">💧</span> Fresh Water Fisheries</h3>
+          <p><strong>Local:</strong> Lula, Kanaya, Magura, Koraliya</p>
+          <p><strong>Bred:</strong> Grass Carp, Big head Carp, Silver Carp, Catla, Rohu, Tilapia, Gurami</p>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🧂</span> Brackish Water Fisheries</h3>
+          <p>Mixed water bodies — lagoons and estuaries</p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 20px;">
+        <h4>✅ Favourable Factors</h4>
+        <ul class="factor-list">
+          <li>Island surrounded by ocean</li>
+          <li>Long coastline</li>
+          <li>Wide continental shelf</li>
+          <li>Bays, lagoons, harbours</li>
+          <li>Rivers, canals, tanks, reservoirs</li>
+          <li>Plankton abundance during monsoons</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ISSUES -->
+    <div id="issues" class="section">
+      <h2 style="color: #c62828; margin-bottom: 15px;">⚠️ Issues in Sri Lankan Agriculture</h2>
+      
+      <div class="issue-card">
+        <h3>🏞️ Land Utilization Issues</h3>
+        <ul class="factor-list">
+          <li>Land scarcity & fragmentation</li>
+          <li>Reclamation of paddy land</li>
+          <li>Agricultural land used for housing</li>
+          <li>Lower harvest from continuous cultivation</li>
+        </ul>
+      </div>
+
+      <div class="issue-card">
+        <h3>🏭 Production Issues</h3>
+        <ul class="factor-list">
+          <li>Low yields due to long-term use</li>
+          <li>Inability to use machinery (fragmentation)</li>
+          <li>Lower yield per unit</li>
+          <li>Water scarcity (dry zone) / excess water (wet zone)</li>
+          <li>Rising fertilizer prices</li>
+          <li>Skilled labour shortage</li>
+          <li>High production costs & farmer debt</li>
+          <li>Factories not modernized</li>
+        </ul>
+      </div>
+
+      <div class="issue-card">
+        <h3>💰 Trade Issues</h3>
+        <ul class="factor-list">
+          <li>Insufficient purchasing centers</li>
+          <li>Unstable prices</li>
+          <li>Increased local consumption limits exports</li>
+          <li>Price fluctuations in international market</li>
+          <li>Competition from substitutes (synthetic rubber)</li>
+          <li>Competition from other countries (Kenya - tea, Malaysia - rubber)</li>
+        </ul>
+      </div>
+
+      <div class="issue-card">
+        <h3>🌍 Environmental Issues</h3>
+        <ul class="factor-list">
+          <li>Epidemics (beetles, mites, mealy bugs)</li>
+          <li>Natural disasters (floods, landslides, droughts)</li>
+          <li>Pollution from fertilizers & insecticides</li>
+          <li>Extinction of species</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TRENDS -->
+    <div id="trends" class="section">
+      <h2 style="color: #1565c0; margin-bottom: 15px;">📈 Trends in Agriculture</h2>
+      
+      <div class="trend-card">
+        <h3>🌱 Production Trends</h3>
+        <ul class="factor-list">
+          <li>Subsidies to increase production</li>
+          <li>Product diversification (instant tea, rice flour)</li>
+          <li>Intercropping introduction</li>
+          <li>New seeds (BG 407, BG 450, AT 307)</li>
+          <li>New lands for cultivation (rubber in Vavuniya, Mullaitivu)</li>
+          <li>Organic fertilizer promotion</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <h3>🔧 Technology Trends</h3>
+        <ul class="factor-list">
+          <li>Modern machinery (combine harvesters)</li>
+          <li>GPS, echo sounder, sonar in fishing</li>
+          <li>Mechanization in livestock</li>
+          <li>New rubber tapping methods</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <h3>📦 Trade Trends</h3>
+        <ul class="factor-list">
+          <li>Processing & attractive packaging</li>
+          <li>Private companies (Milco, Nestle, Kothmale)</li>
+        </ul>
+      </div>
+
+      <div class="trend-card">
+        <h3>🏛️ Government Patronage</h3>
+        <ul class="factor-list">
+          <li>Export tax concessions</li>
+          <li>Fertilizer subsidies</li>
+          <li>Replanting subsidies</li>
+          <li>Training centers</li>
+          <li>Agro-Technological Park (Gannoruwa, Bata Atha)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ECONOMY -->
+    <div id="economy" class="section">
+      <h2 style="color: #2e7d32; margin-bottom: 15px;">💰 Agriculture in the Economy (2012)</h2>
+      
+      <div class="crop-grid">
+        <div class="crop-card">
+          <h3><span class="icon">📊</span> GNP Contribution</h3>
+          <p><strong style="font-size: 2em; color: #2e7d32;">11.1%</strong></p>
+          <div style="margin-top: 10px; font-size: 0.9em;">
+            <div>🌾 Paddy: 1.5%</div>
+            <div>🥥 Coconut: 1.0%</div>
+            <div>🍃 Tea: 0.9%</div>
+            <div>🌳 Rubber: 0.2%</div>
+            <div>🌶️ Minor exports: 0.4%</div>
+            <div>🐄 Livestock: 0.8%</div>
+            <div>🐟 Fisheries: 1.3%</div>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">🌍</span> Export Income</h3>
+          <p><strong style="font-size: 2em; color: #2e7d32;">24%</strong></p>
+          <div style="margin-top: 10px; font-size: 0.9em;">
+            <div>🍃 Tea: 14.4%</div>
+            <div>🥥 Coconut: 2.1%</div>
+            <div>🌶️ Spices: 2.6%</div>
+          </div>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">👷</span> Employment</h3>
+          <p><strong style="font-size: 2em; color: #2e7d32;">31%</strong></p>
+          <p>of labour force in agriculture</p>
+          <p><strong>2.5 million workers</strong></p>
+        </div>
+
+        <div class="crop-card">
+          <h3><span class="icon">📈</span> Growth</h3>
+          <p><strong style="font-size: 2em; color: #2e7d32;">5.8%</strong></p>
+          <p>Agricultural sector growth (2012)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  
+  function toggleDetail(id) {
+    const el = document.getElementById(id);
+    if (el.style.display === 'block') {
+      el.style.display = 'none';
+    } else {
+      el.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
